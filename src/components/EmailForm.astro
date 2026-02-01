@@ -1,0 +1,60 @@
+---
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+---
+
+<form id={id} class="flex flex-col sm:flex-row gap-3 w-full max-w-md">
+  <input
+    type="email"
+    name="email"
+    required
+    placeholder="you@company.com"
+    class="flex-1 px-4 py-3 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500 transition-colors"
+  />
+  <button
+    type="submit"
+    class="px-6 py-3 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-heading font-semibold tracking-wide transition-colors cursor-pointer whitespace-nowrap"
+  >
+    Join the beta
+  </button>
+</form>
+<p id={`${id}-status`} class="mt-2 text-sm h-5"></p>
+
+<script define:vars={{ id }}>
+  const form = document.getElementById(id);
+  const status = document.getElementById(`${id}-status`);
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const formData = new FormData(form);
+    const email = formData.get("email");
+
+    status.textContent = "Submitting...";
+    status.className = "mt-2 text-sm h-5 text-zinc-400";
+
+    try {
+      const response = await fetch("/api/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        status.textContent = "You're on the list. We'll be in touch.";
+        status.className = "mt-2 text-sm h-5 text-lime-400";
+        form.reset();
+      } else {
+        status.textContent = data.error || "Something went wrong. Try again.";
+        status.className = "mt-2 text-sm h-5 text-rose-400";
+      }
+    } catch {
+      status.textContent = "Network error. Try again.";
+      status.className = "mt-2 text-sm h-5 text-rose-400";
+    }
+  });
+</script>

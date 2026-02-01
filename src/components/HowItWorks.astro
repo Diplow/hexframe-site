@@ -1,0 +1,87 @@
+---
+const steps = [
+  {
+    number: "01",
+    title: "Start with one task",
+    description:
+      "Create a system for your most valuable skill. Describe your approach on a tile — the prompt, the context it needs. Run it, tweak it until it's good.",
+    accent: "text-purple-400",
+  },
+  {
+    number: "02",
+    title: "Ship it",
+    description:
+      "Invite early users. Give them credits to try your system with their own data. Watch what works through usage stats. Refine based on real results.",
+    accent: "text-purple-400",
+  },
+  {
+    number: "03",
+    title: "Expand",
+    description:
+      "Build a second system. Then connect the two — a parent system that orchestrates both. Your single prompt has become an automated pipeline.",
+    accent: "text-purple-400",
+  },
+  {
+    number: "04",
+    title: "Keep going",
+    description:
+      "Add follow-ups, A/B testing, scoring. Each piece is its own system, tested independently, then composed into larger workflows. Complexity stays manageable.",
+    accent: "text-purple-400",
+  },
+  {
+    number: "05",
+    title: "Sell it",
+    description:
+      "Users pay per use. Set your pricing on top of AI costs. Hexframe handles the billing. Your expertise generates revenue while you sleep.",
+    accent: "text-purple-400",
+  },
+];
+---
+
+<section class="px-6 py-24 sm:py-32 bg-zinc-900/30">
+  <div class="mx-auto max-w-4xl">
+    <div class="text-center mb-16">
+      <h2
+        class="font-heading text-3xl sm:text-4xl font-bold tracking-tight text-zinc-100"
+      >
+        From prompt to pipeline to revenue
+      </h2>
+      <p class="mt-4 text-zinc-400 text-lg max-w-2xl mx-auto">
+        A prospection expert's journey — from one cold email system to a full
+        pipeline that pays.
+      </p>
+    </div>
+
+    <div class="relative">
+      <!-- Vertical line -->
+      <div
+        class="absolute left-6 top-0 bottom-0 w-px bg-gradient-to-b from-purple-500/60 via-purple-500/20 to-transparent hidden sm:block"
+      >
+      </div>
+
+      <div class="space-y-10">
+        {
+          steps.map((step) => (
+            <div class="flex gap-6 items-start">
+              <div class="relative flex-shrink-0">
+                <div class="w-12 h-12 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center">
+                  <span class={`font-heading font-bold text-sm ${step.accent}`}>
+                    {step.number}
+                  </span>
+                </div>
+              </div>
+              <div class="pt-1">
+                <h3 class="font-heading font-semibold text-zinc-100 text-lg">
+                  {step.title}
+                </h3>
+                <p class="mt-1 text-zinc-400 leading-relaxed">
+                  {step.description}
+                </p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

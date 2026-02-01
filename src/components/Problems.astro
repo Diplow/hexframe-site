@@ -1,0 +1,60 @@
+---
+const problems = [
+  {
+    title: "Workflow tools hit a wall",
+    description:
+      "n8n, Make, Zapier — great for connecting APIs, but they don't help you structure thinking. When your automation needs judgment and nuance, they leave you on your own.",
+  },
+  {
+    title: "AI interactions don't accumulate",
+    description:
+      "Every ChatGPT conversation starts from scratch. You repeat yourself, lose context, refine the same prompt over and over. Nothing compounds.",
+  },
+  {
+    title: "When AI fails, you can't see why",
+    description:
+      "AI gives you a bad result and you're left guessing. Was it the prompt? The context? A misunderstanding three steps back? No way to tell.",
+  },
+  {
+    title: "No path from 'works for me' to 'works for others'",
+    description:
+      "You've built something useful, but sharing it means explaining everything from scratch — or giving away your prompts.",
+  },
+  {
+    title: "Good systems require engineering you don't have",
+    description:
+      "Decomposition, context management, orchestration, iterative testing — skills that take engineers years to develop.",
+  },
+];
+---
+
+<section class="px-6 py-24 sm:py-32">
+  <div class="mx-auto max-w-5xl">
+    <div class="text-center mb-16">
+      <h2
+        class="font-heading text-3xl sm:text-4xl font-bold tracking-tight text-zinc-100"
+      >
+        Sound familiar?
+      </h2>
+      <p class="mt-4 text-zinc-400 text-lg max-w-2xl mx-auto">
+        You're an expert in your field. You want AI to work for you. But every
+        tool you've tried leaves you stuck.
+      </p>
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        problems.map((problem) => (
+          <div class="rounded-xl border border-zinc-800/60 bg-zinc-900/40 p-6 hover:border-zinc-700/60 transition-colors">
+            <h3 class="font-heading font-semibold text-zinc-100 mb-2">
+              {problem.title}
+            </h3>
+            <p class="text-sm text-zinc-400 leading-relaxed">
+              {problem.description}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

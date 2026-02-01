@@ -1,0 +1,70 @@
+---
+const features = [
+  {
+    title: "Hierarchical tile system",
+    description:
+      "Decompose expertise into tasks, subtasks, and context — top-down. Each tile is a unit of work with clear boundaries.",
+    icon: "grid",
+  },
+  {
+    title: "AI execution with failure localization",
+    description:
+      "Run systems with autonomous agents. When something breaks, see exactly which tile failed. Fix that piece, run again.",
+    icon: "zap",
+  },
+  {
+    title: "Fast iteration loop",
+    description:
+      "Ship, observe, fix, run again. The feedback loop is optimized for learning speed — your biggest competitive advantage.",
+    icon: "refresh",
+  },
+  {
+    title: "System composition",
+    description:
+      "Combine systems as building blocks inside other systems. Simple parts compose into powerful workflows.",
+    icon: "layers",
+  },
+  {
+    title: "Sell access",
+    description:
+      "Set your pricing on top of AI costs. Users get results without seeing your internals. Hexframe handles billing.",
+    icon: "dollar",
+  },
+  {
+    title: "Open your systems",
+    description:
+      "Publish systems for others to discover, fork, and build upon. The open-source side of the ecosystem.",
+    icon: "globe",
+  },
+];
+---
+
+<section class="px-6 py-24 sm:py-32">
+  <div class="mx-auto max-w-5xl">
+    <div class="text-center mb-16">
+      <h2
+        class="font-heading text-3xl sm:text-4xl font-bold tracking-tight text-zinc-100"
+      >
+        Everything you need to build, run, and sell
+      </h2>
+    </div>
+
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        features.map((feature) => (
+          <div class="group rounded-xl border border-zinc-800/60 bg-zinc-900/40 p-6 hover:border-purple-500/30 transition-colors">
+            <div class="w-10 h-10 rounded-lg bg-purple-500/10 border border-purple-500/20 flex items-center justify-center mb-4">
+              <div class="w-5 h-5 rounded-sm bg-purple-500/40" />
+            </div>
+            <h3 class="font-heading font-semibold text-zinc-100 mb-2">
+              {feature.title}
+            </h3>
+            <p class="text-sm text-zinc-400 leading-relaxed">
+              {feature.description}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
